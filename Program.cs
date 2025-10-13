@@ -5,6 +5,9 @@ using App;
 List<User> users = new List<User>();
 User activeUser = null;
 
+List<Booking> bookings = new List<Booking>();
+
+int BookingIdCounter = 0;
 
 bool Running = true;
 
@@ -62,46 +65,84 @@ while (Running)
         if (activeUser is Patient p)
         {
             Console.WriteLine($"Welcome {p.Username}");
+            Console.WriteLine($"[1] - Request an apoitment");
+
+
+            string inputP = Console.ReadLine();
+            switch (inputP)
+            {
+                case "1":
+                    Console.Write("Enter date (YYYY-MM-DD): ");
+                    DateTime date = DateTime.Parse(Console.ReadLine());
+                    Console.Write("Enter Doctor: ");
+                    string doctorName = Console.ReadLine();
+
+                    Booking newBooking = new Booking(BookingIdCounter++, p.Username, doctorName, date);
+                    bookings.Add(newBooking);
+                    Console.WriteLine($"Apoitment has been Requested!");
+                    Console.WriteLine("");
+
+                    break;
+
+            }
+
+
+
+
         }
 
         if (activeUser is Admin a)
         {
             Console.WriteLine($"Welcome {a.Username}");
         }
-        
-         if (activeUser is Doctor d)
+
+        if (activeUser is Doctor d)
         {
             Console.WriteLine($"Welcome {d.Username}");
-            
+            Console.WriteLine($"[1] - Requested apoitments");
+
+
+            string inputD = Console.ReadLine();
+            switch (inputD)
+            {
+                case "1":
+                    if (bookings.Count == 0)
+                    {
+                        Console.WriteLine("No booking requests");
+                    }
+                    else
+                        Console.WriteLine("Booking requests: ");
+                    for (int i = 1; i < bookings.Count; i++)
+                    {
+                        Console.WriteLine(bookings);
+                    }
+                    break;
+            }
+
+
+            Console.WriteLine($"Welcome {activeUser} to a terminal based HealthCare.");
+            Console.WriteLine("");
+            Console.WriteLine("");
+            Console.WriteLine("");
+            Console.WriteLine("");
+            string input = Console.ReadLine();
+            switch (input)
+            {
+
+
+
+
+            }
+
+
+
+
+
+
         }
-
-
-        Console.WriteLine($"Welcome {activeUser} to a terminal based HealthCare.");
-        Console.WriteLine("");
-        Console.WriteLine("");
-        Console.WriteLine("");
-        Console.WriteLine("");
-        string input = Console.ReadLine();
-        switch (input)
-        {
-
-
-
-
-
-        }
-
-
-
-
-
 
     }
-
-
-
 }
-
 /*
 
 
