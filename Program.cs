@@ -7,6 +7,13 @@ User activeUser = null;
 
 List<Booking> bookings = new List<Booking>();
 
+Doctor doctor1 = new Doctor("d1", "pass", false);
+Doctor doctor2 = new Doctor("d2", "pass", false);
+
+users.Add(doctor1);
+users.Add(doctor2);
+
+
 int BookingIdCounter = 0;
 
 bool Running = true;
@@ -62,7 +69,7 @@ while (Running)
     else
     {
 
-        if (activeUser is Patient p)
+        if (activeUser is Patient p)//--------------------------Patient Menu-------------------------------
         {
             Console.WriteLine($"Welcome {p.Username}");
             Console.WriteLine($"[1] - Request an apoitment");
@@ -74,13 +81,23 @@ while (Running)
                 case "1":
                     Console.Write("Enter date (YYYY-MM-DD): ");
                     DateTime date = DateTime.Parse(Console.ReadLine());
-                    Console.Write("Enter Doctor: ");
+                    Console.WriteLine("Doctors available: ");
+                    for (int i = 0; 1 < users.Count; i++)
+                    {
+                        if (users[i] is Doctor)
+                        {
+                            Console.WriteLine($"index:{i} Doctor: {users[i].Username}");
+                        }
+                    }
+                    Console.Write("Enter index of doctor you want: ");
                     string doctorName = Console.ReadLine();
 
                     Booking newBooking = new Booking(BookingIdCounter++, p.Username, doctorName, date);
                     bookings.Add(newBooking);
                     Console.WriteLine($"Apoitment has been Requested!");
                     Console.WriteLine("");
+
+
 
                     break;
 
@@ -91,12 +108,12 @@ while (Running)
 
         }
 
-        if (activeUser is Admin a)
+        if (activeUser is Admin a)//--------------------------Admin Menu-------------------------------
         {
             Console.WriteLine($"Welcome {a.Username}");
         }
 
-        if (activeUser is Doctor d)
+        if (activeUser is Doctor d)//--------------------------Doctor Menu-------------------------------
         {
             Console.WriteLine($"Welcome {d.Username}");
             Console.WriteLine($"[1] - Requested apoitments");
