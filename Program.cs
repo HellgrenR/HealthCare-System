@@ -27,6 +27,7 @@ booking.CreateBooking(doctor1, patient1, now);
 booking.ShowBookingForDoctor(doctor1, 0);
 
 
+Console.WriteLine("");
 
 
 
