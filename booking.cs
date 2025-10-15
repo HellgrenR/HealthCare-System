@@ -19,7 +19,6 @@ public class Booking
         Doctor = doctor;
         Start = start;
         Approved = false;
-
     }
 
 
